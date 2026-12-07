@@ -1,0 +1,32 @@
+:root { --fg:#1a1a1a; --muted:#666; --line:#e3e3e3; --accent:#1f6feb; --bg:#fff; --card:#f7f8fa; }
+@media (prefers-color-scheme: dark) { :root { --fg:#e8e8e8; --muted:#a0a0a0; --line:#333; --bg:#121212; --card:#1d1d1f; --accent:#58a6ff; } }
+* { box-sizing: border-box; }
+body { margin:0; font:16px/1.7 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color:var(--fg); background:var(--bg); }
+header, main, footer { max-width:720px; margin:0 auto; padding:0 16px; }
+header { border-bottom:1px solid var(--line); padding-top:12px; padding-bottom:12px; }
+header a.logo { font-weight:700; color:var(--fg); text-decoration:none; }
+nav { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:6px; font-size:14px; }
+nav a { color:var(--muted); text-decoration:none; }
+nav a:hover, nav a[aria-current] { color:var(--accent); }
+h1 { font-size:26px; margin:24px 0 8px; }
+h2 { font-size:19px; margin:32px 0 8px; }
+.calc { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+label { display:block; margin:10px 0 4px; font-weight:600; font-size:14px; }
+input, select { width:100%; padding:10px; font-size:16px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); }
+input:focus-visible, select:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+button { margin-top:14px; width:100%; padding:12px; font-size:16px; font-weight:700; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+.result { margin-top:16px; font-size:15px; }
+.result .big { font-size:26px; font-weight:800; color:var(--accent); }
+.result table { width:100%; border-collapse:collapse; margin-top:8px; }
+.result td { padding:6px 0; border-bottom:1px solid var(--line); }
+.result td:last-child { text-align:right; }
+.note { color:var(--muted); font-size:13px; }
+.ad { margin:24px 0; min-height:0; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
+.cards a { display:block; padding:16px; border:1px solid var(--line); border-radius:12px; color:var(--fg); text-decoration:none; background:var(--card); }
+.cards a:hover { border-color:var(--accent); }
+.cards b { display:block; margin-bottom:4px; }
+details { border-bottom:1px solid var(--line); padding:8px 0; }
+summary { cursor:pointer; font-weight:600; }
+footer { margin-top:48px; padding-top:16px; padding-bottom:32px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+footer a { color:var(--muted); }

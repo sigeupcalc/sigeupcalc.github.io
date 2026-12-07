@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금 계산기 2027 - 평균임금으로 퇴직금 계산 | 시급계산소</title>
+<meta name="description" content="입사일, 퇴직일, 최근 3개월 급여만 넣으면 퇴직금을 계산합니다. 상여금·연차수당 반영, 알바·계약직도 1년 이상이면 대상.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="./">시급계산소</a>
+  <nav><a href="juhyu.html">주휴수당</a><a href="wage.html">알바 월급</a><a href="severance.html" aria-current="page">퇴직금</a><a href="annual-leave.html">연차</a></nav>
+</header>
+<main>
+  <h1>퇴직금 계산기</h1>
+  <form class="calc" id="f">
+    <label for="start">입사일</label>
+    <input id="start" type="date" required>
+    <label for="end">퇴직일 (마지막 근무일 다음 날)</label>
+    <input id="end" type="date" required>
+    <label for="w3">퇴직 전 3개월 급여 합계 (세전, 원)</label>
+    <input id="w3" type="number" inputmode="numeric" min="0" placeholder="예: 9000000" required>
+    <label for="bonus">연간 상여금 (원, 없으면 0)</label>
+    <input id="bonus" type="number" inputmode="numeric" min="0" value="0">
+    <label for="leave">연간 연차수당 (원, 없으면 0)</label>
+    <input id="leave" type="number" inputmode="numeric" min="0" value="0">
+    <button>계산하기</button>
+    <div class="result" id="out" aria-live="polite"></div>
+  </form>
+  <div class="ad"><!-- AD_SLOT --></div>
+  <h2>퇴직금 받는 조건</h2>
+  <p><b>1년 이상 계속 근무</b>했고 <b>4주 평균 1주 근로시간이 15시간 이상</b>이면 정규직, 계약직, 아르바이트 구분 없이 받습니다. 퇴직 후 14일 안에 지급해야 하며, 늦으면 연 20%의 지연이자가 붙습니다.</p>
+  <h2>계산 방법</h2>
+  <p><b>1일 평균임금</b> = (퇴직 전 3개월 급여 + 연간 상여금 × 3/12 + 연간 연차수당 × 3/12) ÷ 3개월 총일수<br>
+  <b>퇴직금</b> = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</p>
+  <p>예를 들어 2025년 1월 1일 입사, 2026년 1월 1일 퇴직, 3개월 급여 900만 원이면 평균임금은 900만 ÷ 92일 = 97,826원이고 퇴직금은 약 <b>2,934,783원</b>입니다.</p>
+  <h2>자주 묻는 질문</h2>
+  <details><summary>퇴직일은 언제로 넣어야 하나요?</summary><p>마지막으로 일한 날의 다음 날입니다. 12월 31일까지 일했다면 퇴직일은 1월 1일입니다.</p></details>
+  <details><summary>평균임금이 통상임금보다 적으면요?</summary><p>법에 따라 통상임금으로 계산합니다. 3개월 동안 휴직 등으로 급여가 적었다면 실제 퇴직금은 이 계산보다 많을 수 있습니다.</p></details>
+  <details><summary>퇴직금에도 세금이 있나요?</summary><p>퇴직소득세가 있지만 근속연수공제 등으로 근속이 짧으면 금액이 적습니다. 이 계산기는 세전 금액입니다.</p></details>
+</main>
+<footer>
+  계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 금액은 고용노동부(1350) 또는 사업장에 확인하세요.<br>
+  <a href="privacy.html">개인정보처리방침</a>
+</footer>
+<script src="calc.js"></script>
+<script>
+document.getElementById('f').onsubmit = e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  const out = document.getElementById('out');
+  if (v('end') <= v('start')) { out.innerHTML = '퇴직일이 입사일보다 뒤여야 합니다.'; return; }
+  const r = severance(v('start'), v('end'), +v('w3'), +v('bonus'), +v('leave'));
+  const rows = `<table><tr><td>재직일수</td><td>${r.serviceDays.toLocaleString()}일</td></tr>
+    <tr><td>3개월 총일수</td><td>${r.days3m}일</td></tr><tr><td>1일 평균임금</td><td>${won(r.avgDaily)}</td></tr></table>`;
+  out.innerHTML = r.eligible
+    ? `예상 퇴직금 (세전)<div class="big">${won(r.amount)}</div>${rows}`
+    : `재직기간이 1년 미만(${r.serviceDays}일)이라 퇴직금 대상이 아닙니다.${rows}`;
+};
+</script>
+</body>
+</html>

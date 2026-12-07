@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sigeupcalc.github.io/sitemap.xml

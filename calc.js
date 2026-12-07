@@ -76,4 +76,16 @@ function annualLeave(startStr, refStr) {
   return { years, months, days: Math.min(15 + Math.floor((years - 1) / 2), 25) };
 }
 
-if (typeof module !== 'undefined') module.exports = { RATES, juhyuHours, juhyuPay, insurance, monthlyWage, severance, annualLeave, won };
+// 만 나이: 출생일 0살, 생일마다 +1 (민법 제158조). 연 나이: 기준연도 - 출생연도 (병역법·청소년보호법)
+function manAge(birthStr, refStr) {
+  const b = new Date(parseDate(birthStr)), r = new Date(parseDate(refStr));
+  const by = b.getUTCFullYear(), bm = b.getUTCMonth(), bd = b.getUTCDate();
+  const ry = r.getUTCFullYear();
+  const passed = r.getUTCMonth() > bm || (r.getUTCMonth() === bm && r.getUTCDate() >= bd);
+  const age = ry - by - (passed ? 0 : 1);
+  // 다음 생일: 2월 29일생은 평년엔 3월 1일 (Date.UTC가 자동으로 넘김)
+  const next = Date.UTC(passed ? ry + 1 : ry, bm, bd);
+  return { age, yearAge: ry - by, daysToBirthday: daysBetween(r.getTime(), next) };
+}
+
+if (typeof module !== 'undefined') module.exports = { RATES, juhyuHours, juhyuPay, insurance, monthlyWage, severance, annualLeave, manAge, won };

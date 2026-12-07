@@ -23,4 +23,16 @@ assert.strictEqual(c.annualLeave('2026-01-15', '2026-06-14').days, 4);
 assert.strictEqual(c.annualLeave('2025-01-01', '2026-01-01').days, 15);
 assert.strictEqual(c.annualLeave('2023-01-01', '2026-01-01').days, 16);
 assert.strictEqual(c.annualLeave('1990-01-01', '2026-01-01').days, 25);
+
+// 만 나이
+assert.strictEqual(c.manAge('2000-05-10', '2027-05-09').age, 26);
+assert.strictEqual(c.manAge('2000-05-10', '2027-05-10').age, 27);
+assert.strictEqual(c.manAge('2000-05-10', '2027-05-09').yearAge, 27);
+assert.strictEqual(c.manAge('2000-05-10', '2027-05-09').daysToBirthday, 1);
+assert.strictEqual(c.manAge('2000-05-10', '2027-05-10').daysToBirthday, 366); // 2027-05-10 → 2028-05-10 (2028 윤년)
+assert.strictEqual(c.manAge('2026-12-31', '2027-01-01').age, 0);
+assert.strictEqual(c.manAge('2026-12-31', '2027-01-01').yearAge, 1);
+assert.strictEqual(c.manAge('2004-02-29', '2027-02-28').age, 22);
+assert.strictEqual(c.manAge('2004-02-29', '2027-03-01').age, 23);
+assert.strictEqual(c.manAge('2004-02-29', '2027-02-28').daysToBirthday, 1);
 console.log('ok');

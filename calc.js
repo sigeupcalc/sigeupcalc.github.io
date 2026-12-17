@@ -7,6 +7,8 @@ const RATES = {
   ltcOfHealth: 0.139,     // 장기요양 = 건강보험료 × 13.90%
   employment: 0.009,      // 고용보험 근로자 몫
   freelance: 0.033,       // 사업소득 원천징수 3% + 지방소득세 0.3%
+  // 병 의무복무기간(개월). 병무청 FAQ 기준, 2021년 12월 단축 완료 후 변동 없음
+  serviceMonths: { 육군: 18, 해병대: 18, 해군: 20, 공군: 21, 사회복무요원: 21 },
 };
 const WEEKS_PER_MONTH = 365 / 7 / 12; // ≈ 4.345
 
@@ -88,4 +90,15 @@ function manAge(birthStr, refStr) {
   return { age, yearAge: ry - by, daysToBirthday: daysBetween(r.getTime(), next) };
 }
 
-if (typeof module !== 'undefined') module.exports = { RATES, juhyuHours, juhyuPay, insurance, monthlyWage, severance, annualLeave, manAge, won };
+// 전역일: 입영일부터 n개월 (민법 제160조). 만료일에 해당하는 날의 전날, 그 달에 그날이 없으면 그 달 말일
+function discharge(enlistStr, months, refStr) {
+  const start = parseDate(enlistStr), d = new Date(start);
+  const y = d.getUTCFullYear(), m = d.getUTCMonth() + months, day = d.getUTCDate();
+  const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  const end = day > last ? Date.UTC(y, m, last) : Date.UTC(y, m, day - 1);
+  const totalDays = daysBetween(start, end) + 1;
+  const served = Math.min(Math.max(daysBetween(start, parseDate(refStr)) + 1, 0), totalDays);
+  return { end: new Date(end).toISOString().slice(0, 10), totalDays, served, left: totalDays - served, percent: served / totalDays * 100 };
+}
+
+if (typeof module !== 'undefined') module.exports = { RATES, juhyuHours, juhyuPay, insurance, monthlyWage, severance, annualLeave, manAge, discharge, won };

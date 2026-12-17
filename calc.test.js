@@ -35,4 +35,15 @@ assert.strictEqual(c.manAge('2026-12-31', '2027-01-01').yearAge, 1);
 assert.strictEqual(c.manAge('2004-02-29', '2027-02-28').age, 22);
 assert.strictEqual(c.manAge('2004-02-29', '2027-03-01').age, 23);
 assert.strictEqual(c.manAge('2004-02-29', '2027-02-28').daysToBirthday, 1);
+
+// 전역일
+assert.strictEqual(c.discharge('2026-01-05', 18, '2026-01-05').end, '2027-07-04'); // 육군
+assert.strictEqual(c.discharge('2026-03-02', 21, '2026-03-02').end, '2027-12-01'); // 공군
+assert.strictEqual(c.discharge('2026-08-31', 18, '2026-08-31').end, '2028-02-29'); // 2028-02-31 없음 → 말일
+assert.strictEqual(c.discharge('2026-04-01', 20, '2026-04-01').end, '2027-11-30'); // 해군, 1일 입영 → 전달 말일
+const dc = c.discharge('2027-01-01', 18, '2027-01-10');
+assert.strictEqual(dc.totalDays, 547); // 2027-01-01 ~ 2028-06-30: 365 + 182(2028 윤년 1~6월)
+assert.strictEqual(dc.served, 10);
+assert.strictEqual(dc.left, 537);
+assert.strictEqual(c.discharge('2027-01-01', 18, '2026-12-01').served, 0);
 console.log('ok');

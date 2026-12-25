@@ -46,4 +46,21 @@ assert.strictEqual(dc.totalDays, 547); // 2027-01-01 ~ 2028-06-30: 365 + 182(202
 assert.strictEqual(dc.served, 10);
 assert.strictEqual(dc.left, 537);
 assert.strictEqual(c.discharge('2027-01-01', 18, '2026-12-01').served, 0);
+// 대출 이자
+const l0 = c.loan(12000000, 0, 12, 'level');
+near(l0.rows[0].payment, 1000000);
+near(l0.totalInterest, 0);
+const lp = c.loan(1200000, 12, 12, 'equalPrincipal'); // 월 1%, 원금 10만씩
+near(lp.rows[0].payment, 112000);
+near(lp.rows[11].payment, 101000);
+near(lp.totalInterest, 78000); // 1,000 × (12+11+…+1)
+const ll = c.loan(1000000, 12, 12, 'level'); // 월 1%, 12회
+near(ll.rows[0].payment, 88848.79, 0.01);
+near(ll.rows[11].payment, 88848.79, 0.01);
+near(ll.totalInterest, 66185.46, 0.05);
+near(ll.rows[11].balance, 0, 0.001);
+const lb = c.loan(1000000, 12, 12, 'bullet');
+near(lb.rows[0].payment, 10000);
+near(lb.rows[11].payment, 1010000);
+near(lb.totalInterest, 120000);
 console.log('ok');

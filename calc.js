@@ -101,4 +101,22 @@ function discharge(enlistStr, months, refStr) {
   return { end: new Date(end).toISOString().slice(0, 10), totalDays, served, left: totalDays - served, percent: served / totalDays * 100 };
 }
 
-if (typeof module !== 'undefined') module.exports = { RATES, juhyuHours, juhyuPay, insurance, monthlyWage, severance, annualLeave, manAge, discharge, won };
+// 대출 상환: 월 이자율 = 연이율 / 12. 원리금균등 월 납입 = P·r(1+r)^n / ((1+r)^n − 1)
+function loan(principal, annualRatePct, months, method) {
+  const r = annualRatePct / 100 / 12;
+  const rows = [];
+  let bal = principal;
+  const level = r === 0 ? principal / months : principal * r * (1 + r) ** months / ((1 + r) ** months - 1);
+  for (let i = 1; i <= months; i++) {
+    const interest = bal * r;
+    const princ = method === 'equalPrincipal' ? principal / months
+      : method === 'bullet' ? (i === months ? bal : 0)
+      : level - interest;
+    bal -= princ;
+    rows.push({ month: i, payment: princ + interest, principal: princ, interest, balance: Math.max(bal, 0) });
+  }
+  const totalInterest = rows.reduce((a, x) => a + x.interest, 0);
+  return { rows, totalInterest, totalPayment: principal + totalInterest };
+}
+
+if (typeof module !== 'undefined') module.exports = { RATES, juhyuHours, juhyuPay, insurance, monthlyWage, severance, annualLeave, manAge, discharge, loan, won };
